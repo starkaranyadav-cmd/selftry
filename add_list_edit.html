@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="openform()">Add Student</button>
+    <div id="students_list"></div>
+    <div id="form" style="display: none;">
+    <input type="text" id="name">
+    <input type="text" id="branch">
+    <button id="saveBtn" onclick="createStudent()">Save</button>
+    </div>
+    <script>
+        
+        let students = {}
+        let stu_list = document.getElementById('students_list');
+        let nameInput = document.getElementById('name');
+        let branchInput = document.getElementById('branch');
+        let saveBtn = document.getElementById('saveBtn');
+        let form = document.getElementById('form');
+        
+        let stu = 0;
+        function openform(){
+            form.style.display = 'block';
+        }
+
+        function createStudent(){
+            let stuName = nameInput.value;
+            let stuBranch = branchInput.value;
+            stu++;
+            let perentKey = 'student_'+stu;
+            students[perentKey] = {'Name':stuName, 'Branch':stuBranch};
+            form.style.display = 'none';
+            let p = document.createElement('p');
+            p.id = perentKey;
+            p.innerHTML = students[perentKey]['Name']+' | '+students[perentKey]['Branch']+`<button onclick="editStudent('${perentKey}')">Edit</button>`;
+            stu_list.append(p);         
+        }
+
+        function editStudent(perentKey){
+            nameInput.value = students[perentKey]['Name'];
+            branchInput.value = students[perentKey]['Branch'];
+            saveBtn.setAttribute('onclick',`updateStudent('${perentKey}')`)
+            form.style.display = 'block';
+        }
+        function updateStudent(perentKey){
+            students[perentKey]['Name'] = nameInput.value;
+            students[perentKey]['Branch'] = branchInput.value;
+            form.style.display = 'none';
+            nameInput.value = '';
+            branchInput.value = '';
+            saveBtn.setAttribute('onclick',`createStudent()`)
+            let ps = document.getElementById(perentKey);
+            ps.innerHTML = students[perentKey]['Name']+' | '+students[perentKey]['Branch']+`<button onclick="editStudent('${perentKey}')">Edit</button>`;
+        }
+    </script>
+</body>
+</html>
